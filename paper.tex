@@ -31,9 +31,9 @@
 
 \begin{abstract}
 We establish four self-contained, non-asymptotic theorems in matrix analysis, positive-definite operator geometry, and non-normal perturbation theory.
-First, for any $n \times n$ Hermitian positive-definite matrix $A$ with spectrum in $[a, b] \subset (0, \infty)$, normalized trace $m_1 = \frac{1}{n}\Tr(A)$, and spectral variance $v = \frac{1}{n}\Tr(A^2) - m_1^2$, a quadratic Hermite-interpolation proof recovers the exact two-point Gauss--Radau log-determinant sandwich $w_a\ln a + (1-w_a)\ln\eta \le \frac{1}{n}\ln\det A \le w_b\ln b + (1-w_b)\ln\xi \le \ln m_1$ (collapsing to exact equality on all two-eigenvalue spectra) alongside the explicit Taylor variance-defect bounds $\frac{v}{2b^2} \le \ln m_1 - \frac{1}{n}\ln\det A \le \frac{v}{2a^2}$ in $O(n^2)$ operations without Cholesky factorization.
-Second, for any two positive-definite matrices $A, B \in \mathbb{H}_{++}^n$ with relative matrix $X = A^{-1/2}BA^{-1/2}$, we prove the exact fourth-order Loewner identity $\frac{A\nabla B + A!B}{2} - A\# B = \frac{1}{4}A^{1/2}(X^{1/2}-I)^4(I+X)^{-1}A^{1/2} \succeq 0$ and the one-step Gauss AGM Loewner enclosure $A!B \preceq (A\nabla B)!(A!B) \preceq A\# B \preceq \frac{A\nabla B + A!B}{2} \preceq A\nabla B$, narrowing the classical trace gap $\Tr(A\nabla B - A!B)$ by $57.25\times$ at relative condition number $\kappa = 3.38$ and $11.83\times$ at $\kappa = 15.39$.
-Third, for any non-normal matrix $A = U(D+N)U^*$ with strictly upper triangular Schur nilpotent part $N$ and row squared norms $r_i^2 = \|N_{i,:}\|_2^2$, a four-line row-Cauchy--Schwarz induction and Maclaurin's inequality prove $\|N^k\|_2 \le \|N^k\|_F \le \sqrt{e_k(r_1^2,\dots,r_{n-1}^2)} \le \sqrt{\binom{n-1}{k}}(\Delta_F(A)/\sqrt{n-1})^k < \Delta_F(A)^k/\sqrt{k!}$, sharpening Henrici's 1962 resolvent ceiling by $51.55\times$ on $J_8$ ($d=1$) and $551.39\times$ on $J_{12}$ ($d=1.5$) while also beating the $1/\sqrt{k!}$ bound by $1.77\times$--$2.25\times$.
+First, for any $n \times n$ Hermitian positive-definite matrix $A$ with spectrum in $[a, b] \subset (0, \infty)$, normalized trace $m_1 = \frac{1}{n}\Tr(A)$, and spectral variance $v = \frac{1}{n}\Tr(A^2) - m_1^2$, a quadratic Hermite-interpolation proof recovers the exact two-point Gauss--Radau log-determinant sandwich $w_a\ln a + (1-w_a)\ln\eta \le \frac{1}{n}\ln\det A \le w_b\ln b + (1-w_b)\ln\xi \le \ln m_1$ (collapsing to simultaneous exact equality whenever $\sigma(A) = \{a, b\}$ matches the input spectral endpoints) alongside the explicit Taylor variance-defect bounds $\frac{v}{2b^2} \le \ln m_1 - \frac{1}{n}\ln\det A \le \frac{v}{2a^2}$ in $O(n^2)$ operations without Cholesky factorization.
+Second, for any two positive-definite matrices $A, B \in \mathbb{H}_{++}^n$ with relative matrix $X = A^{-1/2}BA^{-1/2}$, we prove the exact fourth-order Loewner identity $\frac{A\nabla B + A!B}{2} - A\# B = \frac{1}{4}A^{1/2}(X^{1/2}-I)^4(I+X)^{-1}A^{1/2} \succeq 0$ and the one-step arithmetic--harmonic mean (AHM) Loewner enclosure $A!B \preceq (A\nabla B)!(A!B) \preceq A\# B \preceq \frac{A\nabla B + A!B}{2} \preceq A\nabla B$, narrowing the classical trace gap $\Tr(A\nabla B - A!B)$ by $57.25\times$ at relative condition number $\kappa = 3.38$ and $11.83\times$ at $\kappa = 15.39$.
+Third, for any non-normal matrix $A = U(D+N)U^*$ with strictly upper triangular Schur nilpotent part $N$ and row squared norms $r_i^2 = \|N_{i,:}\|_2^2$, a four-line row-Cauchy--Schwarz induction and Maclaurin's inequality prove $\|N^k\|_2 \le \|N^k\|_F \le \sqrt{e_k(r_1^2,\dots,r_{n-1}^2)} \le \sqrt{\binom{n-1}{k}}(\Delta_F(A)/\sqrt{n-1})^k \le \Delta_F(A)^k/\sqrt{k!}$ (with strict last inequality for $k \ge 2$ whenever $\Delta_F(A) > 0$), sharpening Henrici's 1962 resolvent ceiling by $51.55\times$ on $J_8$ ($d=1$) and $551.39\times$ on $J_{12}$ ($d=1.5$) while also beating the $1/\sqrt{k!}$ bound by $1.77\times$--$2.25\times$.
 Fourth, intersecting one-step power ratios $(A^2\mathbf{1})_i/(A\mathbf{1})_i$ with square-root row-sum rebalancing $(A\sqrt{R})_i/\sqrt{R_i}$ yields a closed-form $O(n^2)$ Collatz--Wielandt Perron-root bracket strictly narrowing Frobenius's $[\min R_i, \max R_i]$ by $4.02\times$--$5.25\times$ on hub-periphery, Leslie, and log-normal matrices.
 \end{abstract}
 
@@ -84,7 +84,7 @@ Let $\Lambda \in [a, b]$ denote a uniform draw from $\{\lambda_1, \dots, \lambda
 
 For $A, B \in \mathbb{H}_{++}^n$, the arithmetic, Kubo--Ando geometric, and harmonic operator means~\cite{Bhatia2007} are $A\nabla B := \frac{A+B}{2}$, $A\# B := A^{1/2}(A^{-1/2}BA^{-1/2})^{1/2}A^{1/2}$, and $A!B := 2(A^{-1}+B^{-1})^{-1}$, satisfying $A!B \preceq A\# B \preceq A\nabla B$ in the Loewner partial order. Computing $A\# B$ requires matrix square roots, whereas $A\nabla B$ and $A!B$ use only matrix additions and inversions.
 
-\begin{theorem}[Fourth-Order Loewner Identity and One-Step Gauss AGM Enclosure]
+\begin{theorem}[Fourth-Order Loewner Identity and One-Step AHM Enclosure]
 \label{thm:means}
 For every pair $A, B \in \mathbb{H}_{++}^n$ with relative operator $X := A^{-1/2}BA^{-1/2}$ satisfying $m I \preceq X \preceq M I$ ($0 < m \le M$):
 \begin{enumerate}
@@ -95,7 +95,7 @@ For every pair $A, B \in \mathbb{H}_{++}^n$ with relative operator $X := A^{-1/2
     \label{eq:fourth_order}
   \end{equation}
   and in particular $A\# B - A!B \preceq A\nabla B - A\# B$ universally.
-  \item[(b)] \textbf{One-step Gauss AGM Loewner bracket.} Setting $M_1 := A\nabla B$ and $H_1 := A!B$,
+  \item[(b)] \textbf{One-step arithmetic--harmonic mean (AHM) Loewner bracket.} Setting $M_1 := A\nabla B$ and $H_1 := A!B$,
   \begin{equation}
     A!B \;\preceq\; M_1 ! H_1 \;\preceq\; A\# B \;\preceq\; M_1 \nabla H_1 \;\preceq\; A\nabla B.
     \label{eq:agm_bracket}
@@ -180,7 +180,7 @@ For $k = 1$ this holds by definition ($s_i^{(1)} \le r_i^2$). For $k \ge 2$, str
 \end{align*}
 Summing $s_i^{(k)}$ over $i = 1, \dots, n-k$ yields $\|M_1\cdots M_k\|_F^2 \le e_k(r_1^2,\dots,r_{n-1}^2)$. Taking $M_j = N$ proves the first two inequalities in~\eqref{eq:maclaurin_power}. By Maclaurin's inequality for the elementary symmetric means of $n-1$ non-negative numbers with sum $\Delta_F^2$, $e_k(r_1^2,\dots,r_{n-1}^2) \le \binom{n-1}{k}\bigl(\frac{\Delta_F^2}{n-1}\bigr)^k$, and $\binom{n-1}{k}(n-1)^{-k} = \frac{1}{k!}\prod_{j=0}^{k-1}(1 - \frac{j}{n-1}) \le \frac{1}{k!}$ (strict for $k \ge 2$).
 
-\emph{Part (b).} Setting $R_0 := (zI - D)^{-1}$ (diagonal with $\|R_0\|_2 = d(z)^{-1}$) and $M := N R_0$ (strictly upper triangular with row-$i$ squared norm $\le r_i^2 / d(z)^2$), the finite Neumann series $(zI - D - N)^{-1} = R_0\sum_{k=0}^{n-1} M^k$ and Part~(a) give $\|M^k\|_2 \le \|M^k\|_F \le \sqrt{e_k(r^2)}/d(z)^k$, proving~\eqref{eq:resolvent_mac}. For~\eqref{eq:expm_mac}, shifting $A \mapsto A - \alpha(A)I$ allows assuming $\alpha(A) = 0$ so $\|e^{sD}\|_2 \le 1$ for all $s \ge 0$. Iterating Duhamel's formula $e^{t(D+N)} = e^{tD} + \int_0^t e^{(t-s)D} N e^{s(D+N)}ds$ gives the finite ($n$-term) Dyson series
+\emph{Part (b).} Setting $R_0 := (zI - D)^{-1}$ (diagonal with $\|R_0\|_2 = d(z)^{-1}$) and $M := N R_0$ (strictly upper triangular with row-$i$ squared norm $\le r_i^2 / d(z)^2$), the finite Neumann series $(zI - D - N)^{-1} = R_0\sum_{k=0}^{n-1} M^k$ satisfies $\|M^0\|_2 = \|I\|_2 = 1 = \sqrt{e_0}$ for $k = 0$ and, by Part~(a), $\|M^k\|_2 \le \|M^k\|_F \le \sqrt{e_k(r^2)}/d(z)^k$ for $1 \le k \le n-1$, proving~\eqref{eq:resolvent_mac}. For~\eqref{eq:expm_mac}, shifting $A \mapsto A - \alpha(A)I$ allows assuming $\alpha(A) = 0$ so $\|e^{sD}\|_2 \le 1$ for all $s \ge 0$. Iterating Duhamel's formula $e^{t(D+N)} = e^{tD} + \int_0^t e^{(t-s)D} N e^{s(D+N)}ds$ gives the finite ($n$-term) Dyson series
 \[
   e^{t(D+N)} = e^{tD} + \sum_{k=1}^{n-1} \int_{0 < s_k < \dots < s_1 < t} e^{(t-s_1)D} N e^{(s_1-s_2)D} N \cdots N e^{s_k D}\,ds_k\cdots ds_1.
 \]
@@ -218,7 +218,7 @@ All four theorems were verified in a deterministic Python suite (\texttt{SEED = 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\textwidth]{figures/fig1_means_and_resolvent.pdf}
-  \caption{(a) Fourth-order one-step Gauss AGM Loewner enclosure width $\Tr(M_1\nabla H_1 - M_1!H_1)$ (Theorem~\ref{thm:means}) versus classical $\Tr(A\nabla B - A!B)$ on $n=8$ SPD pairs ($57.25\times$ narrower at $\kappa=3.38$). (b) Jordan-block resolvent norm $\|(zI - J_n)^{-1}\|_2$ ($d(z)=1.5$) versus Theorem~\ref{thm:resolvent}'s Maclaurin--Schur ceiling ($551.4\times$ tighter than Henrici at $n=12$), Gil's $1/\sqrt{k!}$, and Henrici (1962).}
+  \caption{(a) Fourth-order one-step AHM Loewner enclosure width $\Tr(M_1\nabla H_1 - M_1!H_1)$ (Theorem~\ref{thm:means}) versus classical $\Tr(A\nabla B - A!B)$ on $n=8$ SPD pairs ($57.25\times$ narrower at $\kappa=3.38$). (b) Jordan-block resolvent norm $\|(zI - J_n)^{-1}\|_2$ ($d(z)=1.5$) versus Theorem~\ref{thm:resolvent}'s Maclaurin--Schur ceiling ($551.4\times$ tighter than Henrici at $n=12$), Gil's $1/\sqrt{k!}$, and Henrici (1962).}
   \label{fig:fig1}
 \end{figure}
 
@@ -259,8 +259,8 @@ Thm.~\ref{thm:perron} (Perron Root) & Hub-periphery $n=12$ ($\rho = 9.964$) & $[
 Each theorem operates within well-defined structural boundaries:
 \begin{enumerate}
   \item \textbf{Spectral-endpoint inputs (Theorem~\ref{thm:logdet}).} Theorem~\ref{thm:logdet} requires lower and upper spectral enclosures $0 < a \le \lambda_i \le b$; tighter enclosures follow from $k$-step Lanczos / Gauss--Radau quadrature~\cite{BaiGolub1997} at higher cost.
-  \item \textbf{Extreme relative condition numbers (Theorem~\ref{thm:means}).} While Theorem~\ref{thm:means}(b) achieves fourth-order accuracy when $X \approx I$, at extreme relative condition numbers ($\kappa_{\mathrm{rel}} \gg 10^2$) iterating the Gauss AGM step $(M_{k+1}, H_{k+1}) = (M_k\nabla H_k, M_k ! H_k)$ yields quadratic convergence to $A\# B$ in $O(\log\log\kappa_{\mathrm{rel}})$ inversions.
-  \item \textbf{Schur dependence and row ordering (Theorem~\ref{thm:resolvent}).} The Maclaurin bound in~\eqref{eq:resolvent_mac}--\eqref{eq:expm_mac} depends only on the unitary invariant $\Delta_F(A)$, whereas the strictly sharper elementary-symmetric bound $\sqrt{e_k(r_1^2,\dots,r_{n-1}^2)}$ depends on the Schur row-norm profile and can be further minimized over column-norm duality ($N \leftrightarrow N^*$).
+  \item \textbf{Extreme relative condition numbers (Theorem~\ref{thm:means}).} While Theorem~\ref{thm:means}(b) achieves fourth-order accuracy when $X \approx I$, at extreme relative condition numbers ($\kappa_{\mathrm{rel}} \gg 10^2$) iterating the arithmetic--harmonic mean (AHM) step $(M_{k+1}, H_{k+1}) = (M_k\nabla H_k, M_k ! H_k)$ contracts large condition ratios by a factor of $\approx 4$ per step before quadratic convergence sets in, reaching relative tolerance $\varepsilon$ in $\Theta(\log\kappa_{\mathrm{rel}} + \log\log(1/\varepsilon))$ inversions.
+  \item \textbf{Schur dependence and row ordering (Theorem~\ref{thm:resolvent}).} The Maclaurin bound in~\eqref{eq:resolvent_mac}--\eqref{eq:expm_mac} depends only on the unitary invariant $\Delta_F(A)$, whereas the strictly sharper elementary-symmetric bound $\sqrt{e_k(r_1^2,\dots,r_{n-1}^2)}$ depends on the Schur row-norm profile and can be further minimized over column-norm duality via reversal conjugation ($N \leftrightarrow J N^* J$, preserving strict upper triangularity).
 \end{enumerate}
 
 \section*{Reproducibility and Code Availability}

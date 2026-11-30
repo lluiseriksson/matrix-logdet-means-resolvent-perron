@@ -42,7 +42,7 @@ def make_figures() -> None:
     w = 0.25
     ax1.bar(x - w, [r["tr_classical_gap"] for r in r31], width=w, color="#B91C1C", label=r"Classical gap $\mathrm{Tr}(A\nabla B - A!B)$")
     ax1.bar(x,     [r["tr_AM_err"] for r in r31], width=w, color="#D97706", label=r"AM excess $\mathrm{Tr}(A\nabla B - A\sharp B)$")
-    ax1.bar(x + w, [r["tr_agm_gap"] for r in r31], width=w, color="#0B5394", label=r"Thm. 3.1 4th-order AGM gap ($57\times$ tighter)")
+    ax1.bar(x + w, [r["tr_agm_gap"] for r in r31], width=w, color="#0B5394", label=r"Thm. 3.1 4th-order AHM gap ($57\times$ tighter)")
     ax1.set_yscale("log")
     ax1.set_xticks(x)
     ax1.set_xticklabels(labels)
@@ -97,7 +97,8 @@ def make_figures() -> None:
     ax1.set_yticklabels(cats21)
     ax1.set_xlabel(r"Normalized log-determinant $\frac{1}{n}\ln\det A$")
     ax1.set_title("(a) Two-moment Stieltjes log-det enclosures ($n=50$)")
-    ax1.legend(loc="lower right", frameon=True, framealpha=0.92, fontsize=7.2)
+    ax1.set_ylim(-0.55, 4.15)
+    ax1.legend(loc="upper left", frameon=True, framealpha=0.92, fontsize=7.2)
     ax1.grid(True, axis="x", alpha=0.25)
 
     r51 = res["theorem_51"]["rows"]
