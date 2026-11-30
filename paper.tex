@@ -1,0 +1,289 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+
+\title{\textbf{Two-Moment Log-Determinant Sandwiches, Fourth-Order Loewner Operator-Mean Enclosures, Maclaurin--Schur Resolvent Bounds, and Rebalanced Perron-Root Brackets}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish four self-contained, non-asymptotic theorems in matrix analysis, positive-definite operator geometry, and non-normal perturbation theory.
+First, for any $n \times n$ Hermitian positive-definite matrix $A$ with spectrum in $[a, b] \subset (0, \infty)$, normalized trace $m_1 = \frac{1}{n}\Tr(A)$, and spectral variance $v = \frac{1}{n}\Tr(A^2) - m_1^2$, a quadratic Hermite-interpolation proof recovers the exact two-point Gauss--Radau log-determinant sandwich $w_a\ln a + (1-w_a)\ln\eta \le \frac{1}{n}\ln\det A \le w_b\ln b + (1-w_b)\ln\xi \le \ln m_1$ (collapsing to exact equality on all two-eigenvalue spectra) alongside the explicit Taylor variance-defect bounds $\frac{v}{2b^2} \le \ln m_1 - \frac{1}{n}\ln\det A \le \frac{v}{2a^2}$ in $O(n^2)$ operations without Cholesky factorization.
+Second, for any two positive-definite matrices $A, B \in \mathbb{H}_{++}^n$ with relative matrix $X = A^{-1/2}BA^{-1/2}$, we prove the exact fourth-order Loewner identity $\frac{A\nabla B + A!B}{2} - A\# B = \frac{1}{4}A^{1/2}(X^{1/2}-I)^4(I+X)^{-1}A^{1/2} \succeq 0$ and the one-step Gauss AGM Loewner enclosure $A!B \preceq (A\nabla B)!(A!B) \preceq A\# B \preceq \frac{A\nabla B + A!B}{2} \preceq A\nabla B$, narrowing the classical trace gap $\Tr(A\nabla B - A!B)$ by $57.25\times$ at relative condition number $\kappa = 3.38$ and $11.83\times$ at $\kappa = 15.39$.
+Third, for any non-normal matrix $A = U(D+N)U^*$ with strictly upper triangular Schur nilpotent part $N$ and row squared norms $r_i^2 = \|N_{i,:}\|_2^2$, a four-line row-Cauchy--Schwarz induction and Maclaurin's inequality prove $\|N^k\|_2 \le \|N^k\|_F \le \sqrt{e_k(r_1^2,\dots,r_{n-1}^2)} \le \sqrt{\binom{n-1}{k}}(\Delta_F(A)/\sqrt{n-1})^k < \Delta_F(A)^k/\sqrt{k!}$, sharpening Henrici's 1962 resolvent ceiling by $51.55\times$ on $J_8$ ($d=1$) and $551.39\times$ on $J_{12}$ ($d=1.5$) while also beating the $1/\sqrt{k!}$ bound by $1.77\times$--$2.25\times$.
+Fourth, intersecting one-step power ratios $(A^2\mathbf{1})_i/(A\mathbf{1})_i$ with square-root row-sum rebalancing $(A\sqrt{R})_i/\sqrt{R_i}$ yields a closed-form $O(n^2)$ Collatz--Wielandt Perron-root bracket strictly narrowing Frobenius's $[\min R_i, \max R_i]$ by $4.02\times$--$5.25\times$ on hub-periphery, Leslie, and log-normal matrices.
+\end{abstract}
+
+\noindent\textbf{Keywords:} log-determinant bounds; Kubo--Ando geometric mean; Loewner order; non-normal matrices; Henrici resolvent bound; Maclaurin inequality; Perron--Frobenius theorem; Collatz--Wielandt.
+
+\section{Introduction}
+\label{sec:intro}
+
+Core computational tasks in matrix analysis---estimating $\ln\det A$, approximating the Kubo--Ando geometric mean $A \# B$~\cite{Bhatia2007}, bounding resolvents $\|(zI-A)^{-1}\|_2$ and matrix exponentials $\|e^{tA}\|_2$ of non-normal matrices~\cite{Henrici1962}, and bracketing Perron--Frobenius spectral radii $\rho(A)$~\cite{HornJohnson2013}---are classically bounded by first-order inequalities ($\frac{1}{n}\ln\det A \le \ln(\frac{1}{n}\Tr A)$, $A!B \preceq A\# B \preceq A\nabla B$, Henrici's $\sum (\Delta_F/d)^k$, and Frobenius's $[\min R_i, \max R_i]$) that sacrifice sharp structural information.
+
+Sections~\ref{sec:logdet}--\ref{sec:perron} establish four elementary, self-contained theorems (Theorems~\ref{thm:logdet}--\ref{thm:perron}) sharpening each baseline with explicit algebraic proofs. Section~\ref{sec:experiments} reports deterministic verification benchmarks (Table~\ref{tab:summary}, Figures~\ref{fig:fig1}--\ref{fig:fig2}), and Section~\ref{sec:scope} delineates scope and natural generalizations.
+
+\section{Two-Moment Log-Determinant and Variance-Defect Sandwich}
+\label{sec:logdet}
+
+Let $A \in \mathbb{H}_{++}^n$ ($n \ge 2$) be an $n \times n$ Hermitian positive-definite matrix with eigenvalues $\lambda_1, \dots, \lambda_n \in [a, b]$ ($0 < a < b$), normalized trace $m_1 := \frac{1}{n}\Tr(A)$, second moment $m_2 := \frac{1}{n}\Tr(A^2) = \frac{1}{n}\|A\|_F^2$, and spectral variance $v := m_2 - m_1^2 \ge 0$. Classical Gauss--Radau quadrature bounds for $\Tr(\ln A)$ were introduced by Bai and Golub~\cite{BaiGolub1997}; we give a four-line Hermite-interpolation proof paired with explicit Taylor variance-defect bounds.
+
+\begin{theorem}[Two-Moment Stieltjes Log-Determinant and Variance-Defect Sandwich]
+\label{thm:logdet}
+Let $A \in \mathbb{H}_{++}^n$ ($n \ge 2$) have eigenvalues in $[a, b]$ ($0 < a < b$) with $v = m_2 - m_1^2 > 0$ (if $v = 0$, then $\frac{1}{n}\ln\det A = \ln m_1$ identically). Setting
+\begin{align*}
+  \xi &:= m_1 - \frac{v}{b - m_1} \in [a, m_1), &
+  w_b &:= \frac{v}{v + (b - m_1)^2} \in (0, 1), \\
+  \eta &:= m_1 + \frac{v}{m_1 - a} \in (m_1, b], &
+  w_a &:= \frac{v}{v + (m_1 - a)^2} \in (0, 1),
+\end{align*}
+the normalized log-determinant satisfies the exact two-sided enclosure
+\begin{equation}
+  \ln a \;<\; w_a\ln a + (1 - w_a)\ln\eta
+  \;\le\; \frac{1}{n}\ln\det A
+  \;\le\; w_b\ln b + (1 - w_b)\ln\xi
+  \;<\; \ln m_1,
+  \label{eq:logdet_st}
+\end{equation}
+with equality on the upper (resp.\ lower) bound whenever $\sigma(A) \subset \{\xi, b\}$ (resp.\ $\sigma(A) \subset \{a, \eta\}$), and simultaneous exact equality on both sides whenever $A$ has exactly two distinct eigenvalues $\{a, b\}$. Moreover, the Jensen excess $\ln m_1 - \frac{1}{n}\ln\det A$ satisfies
+\begin{equation}
+  \frac{v}{2 b^2} \;\le\; \ln m_1 - \frac{1}{n}\ln\det A \;\le\; \frac{v}{2 a^2}.
+  \label{eq:logdet_taylor}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $\Lambda \in [a, b]$ denote a uniform draw from $\{\lambda_1, \dots, \lambda_n\}$, so $\mathbb{E}[\Lambda] = m_1$, $\operatorname{Var}(\Lambda) = v > 0$ (forcing $a < m_1 < b$), and $\mathbb{E}[\ln\Lambda] = \frac{1}{n}\ln\det A$. Since $(\Lambda - a)(b - \Lambda) \ge 0$ pointwise, taking expectations gives the Bhatia--Davis inequality $0 < v \le (b - m_1)(m_1 - a)$, which implies $\xi \in [a, m_1)$ and $\eta \in (m_1, b]$. For $f(x) := \ln x$ on $[a, b]$, we have $f'''(x) = 2x^{-3} > 0$ everywhere. Let $Q_{\mathrm{ub}}(x)$ be the unique quadratic tangent to $\ln x$ at $\xi$ and equal to $\ln x$ at $b$. By Hermite interpolation, for every $x \in [a, b]$, $\ln x - Q_{\mathrm{ub}}(x) = \frac{f'''(c_x)}{6}(x-\xi)^2(x-b) \le 0$ for some $c_x \in (a, b)$. Taking expectations and matching the two-point law $w_b\delta_b + (1-w_b)\delta_\xi$ (which shares moments $m_1, m_2$) gives $\mathbb{E}[\ln\Lambda] \le \mathbb{E}[Q_{\mathrm{ub}}(\Lambda)] = w_b\ln b + (1-w_b)\ln\xi < \ln m_1$ (by strict concavity of $\ln$). Dually, the quadratic $Q_{\mathrm{lb}}(x)$ equal to $\ln x$ at $a$ and tangent at $\eta$ satisfies $\ln x - Q_{\mathrm{lb}}(x) = \frac{f'''(c_x')}{6}(x-a)(x-\eta)^2 \ge 0$ on $[a, b]$, yielding the lower bound in~\eqref{eq:logdet_st}. Finally, Taylor's theorem at $m_1$ gives $\ln x = \ln m_1 + \frac{x-m_1}{m_1} - \frac{(x-m_1)^2}{2\zeta_x^2}$ with $\zeta_x \in [a, b]$; bounding $\zeta_x^{-2} \in [b^{-2}, a^{-2}]$ and taking expectations proves~\eqref{eq:logdet_taylor}.
+\end{proof}
+
+\section{Fourth-Order Loewner Enclosures for the Kubo--Ando Geometric Mean}
+\label{sec:means}
+
+For $A, B \in \mathbb{H}_{++}^n$, the arithmetic, Kubo--Ando geometric, and harmonic operator means~\cite{Bhatia2007} are $A\nabla B := \frac{A+B}{2}$, $A\# B := A^{1/2}(A^{-1/2}BA^{-1/2})^{1/2}A^{1/2}$, and $A!B := 2(A^{-1}+B^{-1})^{-1}$, satisfying $A!B \preceq A\# B \preceq A\nabla B$ in the Loewner partial order. Computing $A\# B$ requires matrix square roots, whereas $A\nabla B$ and $A!B$ use only matrix additions and inversions.
+
+\begin{theorem}[Fourth-Order Loewner Identity and One-Step Gauss AGM Enclosure]
+\label{thm:means}
+For every pair $A, B \in \mathbb{H}_{++}^n$ with relative operator $X := A^{-1/2}BA^{-1/2}$ satisfying $m I \preceq X \preceq M I$ ($0 < m \le M$):
+\begin{enumerate}
+  \item[(a)] \textbf{Exact fourth-order Loewner identity.} The midpoint of the arithmetic and harmonic means dominates $A\# B$ to fourth order:
+  \begin{equation}
+    \frac{A\nabla B + A!B}{2} - A\# B
+    \;=\; \frac{1}{4}\,A^{1/2}(X^{1/2} - I)^4(I + X)^{-1} A^{1/2} \;\succeq\; 0,
+    \label{eq:fourth_order}
+  \end{equation}
+  and in particular $A\# B - A!B \preceq A\nabla B - A\# B$ universally.
+  \item[(b)] \textbf{One-step Gauss AGM Loewner bracket.} Setting $M_1 := A\nabla B$ and $H_1 := A!B$,
+  \begin{equation}
+    A!B \;\preceq\; M_1 ! H_1 \;\preceq\; A\# B \;\preceq\; M_1 \nabla H_1 \;\preceq\; A\nabla B.
+    \label{eq:agm_bracket}
+  \end{equation}
+  \item[(c)] \textbf{Quadratic-defect Loewner sandwich.} The arithmetic-to-geometric gap satisfies
+  \begin{equation}
+    \frac{1}{2(\sqrt{M} + 1)^2}(B - A)A^{-1}(B - A)
+    \;\preceq\; A\nabla B - A\# B
+    \;\preceq\; \frac{1}{2(\sqrt{m} + 1)^2}(B - A)A^{-1}(B - A).
+    \label{eq:quad_defect}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By congruence invariance ($M \succeq 0 \iff A^{-1/2} M A^{-1/2} \succeq 0$), all three claims reduce to scalar inequalities on the spectrum of $X \in [mI, MI]$, where $A^{-1/2}(A\nabla B)A^{-1/2} = \frac{1+X}{2}$, $A^{-1/2}(A\# B)A^{-1/2} = X^{1/2}$, and $A^{-1/2}(A!B)A^{-1/2} = \frac{2X}{1+X}$.
+
+For~\emph{Part (a)}, for every $x > 0$,
+\[
+  \frac{1}{2}\!\left(\frac{1+x}{2} + \frac{2x}{1+x}\right) - \sqrt{x}
+  = \frac{(1+x)^2 + 4x - 4\sqrt{x}(1+x)}{4(1+x)}
+  = \frac{(\sqrt{x} - 1)^4}{4(1+x)} \ge 0.
+\]
+Applying functional calculus to $X$ and conjugating by $A^{1/2}$ proves~\eqref{eq:fourth_order}.
+
+For~\emph{Part (b)}, $M_1 ! H_1 \succeq A!B$ and $M_1\nabla H_1 \preceq A\nabla B$ follow from $H_1 \preceq M_1$ and monotonicity of $\nabla$ and $!$. The upper bound $A\# B \preceq M_1\nabla H_1$ is~\eqref{eq:fourth_order}. For $M_1 ! H_1 \preceq A\# B$, note that $A^{-1/2}M_1 A^{-1/2} = \frac{1+X}{2}$ and $A^{-1/2}H_1 A^{-1/2} = \frac{2X}{1+X}$ commute as functions of $X$, so by congruence covariance of the harmonic mean, $A^{-1/2}(M_1 ! H_1)A^{-1/2} = \frac{4X(I+X)}{(I+X)^2+4X}$. For all $x > 0$,
+\[
+  \sqrt{x} - \frac{4x(1+x)}{(1+x)^2 + 4x}
+  = \frac{\sqrt{x}\bigl[(1+x)^2 + 4x - 4\sqrt{x}(1+x)\bigr]}{(1+x)^2 + 4x}
+  = \frac{\sqrt{x}(\sqrt{x} - 1)^4}{(1+x)^2 + 4x} \ge 0.
+\]
+(Indeed, $M_1\# H_1 = A\# B$ identically since $\sqrt{\frac{1+x}{2}\cdot\frac{2x}{1+x}} = \sqrt{x}$, so $M_1 ! H_1 \preceq M_1\# H_1 \preceq M_1\nabla H_1$ is the classical HM--GM--AM chain applied to $(M_1, H_1)$.)
+
+For~\emph{Part (c)}, $\frac{1+x}{2} - \sqrt{x} = \frac{(\sqrt{x}-1)^2}{2} = \frac{(x-1)^2}{2(\sqrt{x}+1)^2}$ lies between $\frac{(x-1)^2}{2(\sqrt{M}+1)^2}$ and $\frac{(x-1)^2}{2(\sqrt{m}+1)^2}$ on $[m, M]$; substituting $X - I = A^{-1/2}(B-A)A^{-1/2}$ and conjugating by $A^{1/2}$ gives~\eqref{eq:quad_defect}.
+\end{proof}
+
+\section{Maclaurin--Schur Nilpotent, Resolvent, and Exponential Envelopes}
+\label{sec:resolvent}
+
+Let $A \in \mathbb{C}^{n \times n}$ ($n \ge 2$) have Schur triangularization $A = U(D + N)U^*$ ($U$ unitary, $D = \mathrm{diag}(\lambda_1,\dots,\lambda_n)$, $N$ strictly upper triangular), with Frobenius departure from normality $\Delta_F(A) := \|N\|_F = (\|A\|_F^2 - \sum_{j=1}^n |\lambda_j|^2)^{1/2}$~\cite{Henrici1962} and row squared norms $r_i^2 := \sum_{j=i+1}^n |N_{ij}|^2$ for $i = 1, \dots, n-1$ (note $r_n^2 = 0$ and $\sum_{i=1}^{n-1} r_i^2 = \Delta_F(A)^2$). Let $e_k(r_1^2,\dots,r_{n-1}^2) := \sum_{1 \le i_1 < \dots < i_k \le n-1} r_{i_1}^2 \cdots r_{i_k}^2$ denote the $k$-th elementary symmetric polynomial ($e_0 := 1$). Compared to Henrici's $\Delta_F^k$ bound~\cite{Henrici1962} and Gil's $1/\sqrt{k!}$ nilpotent bound~\cite{Gil2003}, the finite-$n$ Maclaurin factor $\sqrt{\binom{n-1}{k}}/(n-1)^{k/2}$ strictly tightens every term $k \ge 2$.
+
+\begin{theorem}[Maclaurin--Schur Nilpotent Power, Resolvent, and Exponential Envelopes]
+\label{thm:resolvent}
+For every $A = U(D+N)U^* \in \mathbb{C}^{n\times n}$ ($n \ge 2$):
+\begin{enumerate}
+  \item[(a)] \textbf{Sharp finite-$n$ nilpotent power chain.} For every integer $1 \le k \le n-1$,
+  \begin{equation}
+    \|N^k\|_2 \;\le\; \|N^k\|_F
+    \;\le\; \sqrt{e_k(r_1^2,\dots,r_{n-1}^2)}
+    \;\le\; \sqrt{\binom{n-1}{k}}\left(\frac{\Delta_F(A)}{\sqrt{n-1}}\right)^k
+    \;\le\; \frac{\Delta_F(A)^k}{\sqrt{k!}},
+    \label{eq:maclaurin_power}
+  \end{equation}
+  with strict last inequality for $k \ge 2$ whenever $\Delta_F(A) > 0$, and exact attainment $\|J_n^{n-1}\|_F = \sqrt{\binom{n-1}{n-1}}(\Delta_F/\sqrt{n-1})^{n-1} = 1$ on the $n\times n$ Jordan block $J_n$.
+  \item[(b)] \textbf{Sharpened resolvent and matrix-exponential ceilings.} For every $z \notin \sigma(A)$ with spectral distance $d(z) := \min_j |z - \lambda_j| > 0$,
+  \begin{equation}
+    \bigl\|(zI - A)^{-1}\bigr\|_2
+    \;\le\; \frac{1}{d(z)}\sum_{k=0}^{n-1} \frac{\sqrt{e_k(r_1^2,\dots,r_{n-1}^2)}}{d(z)^k}
+    \;\le\; \frac{1}{d(z)}\sum_{k=0}^{n-1} \sqrt{\binom{n-1}{k}}\left(\frac{\Delta_F(A)}{d(z)\sqrt{n-1}}\right)^k.
+    \label{eq:resolvent_mac}
+  \end{equation}
+  Similarly, for every $t \ge 0$, setting $\alpha(A) := \max_j \operatorname{Re}\lambda_j$,
+  \begin{equation}
+    \bigl\|e^{tA}\bigr\|_2
+    \;\le\; e^{t\alpha(A)}\sum_{k=0}^{n-1} \frac{t^k\sqrt{e_k(r_1^2,\dots,r_{n-1}^2)}}{k!}
+    \;\le\; e^{t\alpha(A)}\sum_{k=0}^{n-1} \frac{\sqrt{\binom{n-1}{k}}}{k!}\left(\frac{t\,\Delta_F(A)}{\sqrt{n-1}}\right)^k.
+    \label{eq:expm_mac}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Part (a).} For any strictly upper triangular matrices $M_1, \dots, M_k$ whose row-$i$ squared norms satisfy $\| (M_j)_{i,:} \|_2^2 \le r_i^2$, we prove by induction on $k \ge 1$ that $s_i^{(k)} := \|(M_1 \cdots M_k)_{i,:}\|_2^2$ satisfies
+\[
+  s_i^{(k)} \;\le\; r_i^2 \sum_{i < i_2 < \dots < i_k \le n-1} r_{i_2}^2 \cdots r_{i_k}^2 \qquad (1 \le i \le n-k).
+\]
+For $k = 1$ this holds by definition ($s_i^{(1)} \le r_i^2$). For $k \ge 2$, strict upper triangularity of $M_1$ and Cauchy--Schwarz give
+\begin{align*}
+  s_i^{(k)} &= \left\|\sum_{m=i+1}^{n-k+1} (M_1)_{im}\,(M_2\cdots M_k)_{m,:}\right\|_2^2
+  \le \left(\sum_{m=i+1}^{n} |(M_1)_{im}|^2\right)\left(\sum_{m=i+1}^{n-k+1} s_m^{(k-1)}\right) \\
+  &\le r_i^2 \sum_{i < i_2 < \dots < i_k \le n-1} r_{i_2}^2 \cdots r_{i_k}^2.
+\end{align*}
+Summing $s_i^{(k)}$ over $i = 1, \dots, n-k$ yields $\|M_1\cdots M_k\|_F^2 \le e_k(r_1^2,\dots,r_{n-1}^2)$. Taking $M_j = N$ proves the first two inequalities in~\eqref{eq:maclaurin_power}. By Maclaurin's inequality for the elementary symmetric means of $n-1$ non-negative numbers with sum $\Delta_F^2$, $e_k(r_1^2,\dots,r_{n-1}^2) \le \binom{n-1}{k}\bigl(\frac{\Delta_F^2}{n-1}\bigr)^k$, and $\binom{n-1}{k}(n-1)^{-k} = \frac{1}{k!}\prod_{j=0}^{k-1}(1 - \frac{j}{n-1}) \le \frac{1}{k!}$ (strict for $k \ge 2$).
+
+\emph{Part (b).} Setting $R_0 := (zI - D)^{-1}$ (diagonal with $\|R_0\|_2 = d(z)^{-1}$) and $M := N R_0$ (strictly upper triangular with row-$i$ squared norm $\le r_i^2 / d(z)^2$), the finite Neumann series $(zI - D - N)^{-1} = R_0\sum_{k=0}^{n-1} M^k$ and Part~(a) give $\|M^k\|_2 \le \|M^k\|_F \le \sqrt{e_k(r^2)}/d(z)^k$, proving~\eqref{eq:resolvent_mac}. For~\eqref{eq:expm_mac}, shifting $A \mapsto A - \alpha(A)I$ allows assuming $\alpha(A) = 0$ so $\|e^{sD}\|_2 \le 1$ for all $s \ge 0$. Iterating Duhamel's formula $e^{t(D+N)} = e^{tD} + \int_0^t e^{(t-s)D} N e^{s(D+N)}ds$ gives the finite ($n$-term) Dyson series
+\[
+  e^{t(D+N)} = e^{tD} + \sum_{k=1}^{n-1} \int_{0 < s_k < \dots < s_1 < t} e^{(t-s_1)D} N e^{(s_1-s_2)D} N \cdots N e^{s_k D}\,ds_k\cdots ds_1.
+\]
+Setting $s_{k+1} := 0$, each factor $M_j := N e^{(s_j - s_{j+1})D}$ ($1 \le j \le k$) is strictly upper triangular with row-$i$ squared norm $\le r_i^2$ (since $|e^{(s_j-s_{j+1})\lambda_m}| \le 1$), while $\|e^{(t-s_1)D}\|_2 \le 1$. Since the $k$-simplex has volume $t^k/k!$, applying our general $M_1\cdots M_k$ estimate from Part~(a) inside the integral yields~\eqref{eq:expm_mac}.
+\end{proof}
+
+\section{Geometric-Mean Rebalanced Collatz--Wielandt Perron-Root Brackets}
+\label{sec:perron}
+
+Let $A \in \mathbb{R}_{\ge 0}^{n \times n}$ be an irreducible nonnegative matrix with Perron--Frobenius spectral radius $\rho(A) > 0$, row sums $R_i := (A\mathbf{1})_i > 0$, and two-step row sums $R_i^{(2)} := (A^2\mathbf{1})_i = (A R)_i$~\cite{HornJohnson2013}. Frobenius's classical enclosure $\min_i R_i \le \rho(A) \le \max_i R_i$ degrades whenever row sums vary widely.
+
+\begin{theorem}[Monotone Two-Step and Geometric-Mean Rebalanced Perron-Root Enclosure]
+\label{thm:perron}
+For every irreducible nonnegative matrix $A \in \mathbb{R}_{\ge 0}^{n \times n}$ with $R = A\mathbf{1} > 0$, setting $d_i := \sqrt{R_i} > 0$,
+\begin{equation}
+\begin{aligned}
+  \min_i R_i \;\le\; \min_i \frac{(A R)_i}{R_i}
+  &\;\le\; \max\!\left(\min_i \frac{(A R)_i}{R_i},\; \min_i \frac{(A d)_i}{d_i}\right) \;\le\; \rho(A) \\
+  &\;\le\; \min\!\left(\max_i \frac{(A R)_i}{R_i},\; \max_i \frac{(A d)_i}{d_i}\right)
+  \;\le\; \max_i \frac{(A R)_i}{R_i} \;\le\; \max_i R_i.
+\end{aligned}
+  \label{eq:perron_bracket}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+By the Collatz--Wielandt theorem~\cite[Thm.~8.1.26]{HornJohnson2013}, for any strictly positive vector $x > 0$, $\min_i \frac{(Ax)_i}{x_i} \le \rho(A) \le \max_i \frac{(Ax)_i}{x_i}$; taking $x = R$ and $x = d = \sqrt{R}$ immediately yields both middle inequalities in~\eqref{eq:perron_bracket}. For the outer monotonicity relative to Frobenius's $[\min R_i, \max R_i]$, note that for every $i$, $(AR)_i = \sum_{j=1}^n A_{ij} R_j$ is a nonnegative weighted combination of $\{R_j\}$ with weight sum $\sum_{j=1}^n A_{ij} = R_i$, hence $\min_j R_j \le \frac{(AR)_i}{R_i} \le \max_j R_j$ for every $i$.
+\end{proof}
+
+\section{Deterministic Numerical Verification and Benchmarks}
+\label{sec:experiments}
+
+All four theorems were verified in a deterministic Python suite (\texttt{SEED = 20262100}) passing four automated \texttt{pytest} modules with zero violations across $300$ random SPD spectra plus four $n=50$ benchmarks, $100$ random SPD pairs plus three $n=8$ condition-number benchmarks, $400$ random strictly upper triangular matrices ($n \in [4,12]$) plus Jordan/triangular resolvent and exponential benchmarks, and $300$ random positive matrices plus hub-periphery ($n=12$), Leslie ($n=8$), and log-normal ($n=15$) benchmarks. Figures~\ref{fig:fig1}--\ref{fig:fig2} and Table~\ref{tab:summary} summarize the results.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_means_and_resolvent.pdf}
+  \caption{(a) Fourth-order one-step Gauss AGM Loewner enclosure width $\Tr(M_1\nabla H_1 - M_1!H_1)$ (Theorem~\ref{thm:means}) versus classical $\Tr(A\nabla B - A!B)$ on $n=8$ SPD pairs ($57.25\times$ narrower at $\kappa=3.38$). (b) Jordan-block resolvent norm $\|(zI - J_n)^{-1}\|_2$ ($d(z)=1.5$) versus Theorem~\ref{thm:resolvent}'s Maclaurin--Schur ceiling ($551.4\times$ tighter than Henrici at $n=12$), Gil's $1/\sqrt{k!}$, and Henrici (1962).}
+  \label{fig:fig1}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_logdet_and_perron.pdf}
+  \caption{(a) Two-moment Stieltjes log-determinant brackets (Theorem~\ref{thm:logdet}) versus classical $[\ln a, \ln m_1]$ on $n=50$ SPD spectra (exact zero width on bimodal and spiked spectra). (b) Perron-root enclosure width (Theorem~\ref{thm:perron}) versus Frobenius $[\min R_i, \max R_i]$ ($4.02\times$--$5.25\times$ narrower).}
+  \label{fig:fig2}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Quantitative comparison of Theorems~\ref{thm:logdet}--\ref{thm:perron} against classical baselines (\texttt{SEED = 20262100}; zero violations across all checks).}
+\label{tab:summary}
+\vspace{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Theorem / Setting} & \textbf{Benchmark Configuration} & \textbf{Classical Baseline} & \textbf{Our Sharp Bound} & \textbf{Tightening Factor} \\
+\midrule
+Thm.~\ref{thm:logdet} (Log-Det) & Spiked $n=50$ ($45$ at $0.05$, $5$ at $25$) & $[-2.996,\, 0.934]$ & $[-2.3743,\, -2.3743]$ (exact) & Zero width (exact) \\
+Thm.~\ref{thm:logdet} (Log-Det) & Power-law $n=50$ ($\kappa = 10^4$) & $[-4.605,\, 3.527]$ & $[0.238,\, 3.277]$ (ex.\ $2.638$) & $2.68\times$ narrower \\
+Thm.~\ref{thm:means} (Kubo--Ando $A\# B$) & $n=8$ SPD pair ($\kappa_{\mathrm{rel}} = 3.38$) & Gap $0.3516$ ($A\nabla B - A!B$) & Gap $0.0061$ (ub err $0.0031$) & $57.25\times$ gap / $58.2\times$ ub \\
+Thm.~\ref{thm:means} (Kubo--Ando $A\# B$) & $n=8$ SPD pair ($\kappa_{\mathrm{rel}} = 15.39$) & Gap $1.5846$ ($A\nabla B - A!B$) & Gap $0.1340$ (ub err $0.0677$) & $11.83\times$ gap / $12.7\times$ ub \\
+Thm.~\ref{thm:resolvent} (Resolvent) & Jordan $J_8$, $d(z) = 1.0$ (ex.\ $5.419$) & $1{,}458.3$ (Henrici) / $63.56$ (Gil) & $28.29$ (Maclaurin--Schur) & $51.55\times$ / $2.25\times$ tighter \\
+Thm.~\ref{thm:resolvent} (Resolvent) & Jordan $J_{12}$, $d(z) = 1.5$ (ex.\ $1.775$) & $7{,}515.6$ (Henrici) / $24.11$ (Gil) & $13.63$ (Maclaurin--Schur) & $551.39\times$ / $1.77\times$ tighter \\
+Thm.~\ref{thm:resolvent} (Matrix Exp.) & Jordan $J_{12}$, $t = 1.0$ (ex.\ $2.639$) & $27.56$ (Henrici) & $11.14$ (Maclaurin--Schur) & $2.48\times$ tighter \\
+Thm.~\ref{thm:perron} (Perron Root) & Leslie $n=8$ ($\rho = 2.400$) & $[1.150,\, 20.100]$ (Frobenius) & $[1.386,\, 4.998]$ & $5.25\times$ narrower \\
+Thm.~\ref{thm:perron} (Perron Root) & Hub-periphery $n=12$ ($\rho = 9.964$) & $[3.100,\, 27.000]$ (Frobenius) & $[7.526,\, 12.455]$ & $4.85\times$ narrower \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Scope, Limitations, and Concluding Remarks}
+\label{sec:scope}
+
+Each theorem operates within well-defined structural boundaries:
+\begin{enumerate}
+  \item \textbf{Spectral-endpoint inputs (Theorem~\ref{thm:logdet}).} Theorem~\ref{thm:logdet} requires lower and upper spectral enclosures $0 < a \le \lambda_i \le b$; tighter enclosures follow from $k$-step Lanczos / Gauss--Radau quadrature~\cite{BaiGolub1997} at higher cost.
+  \item \textbf{Extreme relative condition numbers (Theorem~\ref{thm:means}).} While Theorem~\ref{thm:means}(b) achieves fourth-order accuracy when $X \approx I$, at extreme relative condition numbers ($\kappa_{\mathrm{rel}} \gg 10^2$) iterating the Gauss AGM step $(M_{k+1}, H_{k+1}) = (M_k\nabla H_k, M_k ! H_k)$ yields quadratic convergence to $A\# B$ in $O(\log\log\kappa_{\mathrm{rel}})$ inversions.
+  \item \textbf{Schur dependence and row ordering (Theorem~\ref{thm:resolvent}).} The Maclaurin bound in~\eqref{eq:resolvent_mac}--\eqref{eq:expm_mac} depends only on the unitary invariant $\Delta_F(A)$, whereas the strictly sharper elementary-symmetric bound $\sqrt{e_k(r_1^2,\dots,r_{n-1}^2)}$ depends on the Schur row-norm profile and can be further minimized over column-norm duality ($N \leftrightarrow N^*$).
+\end{enumerate}
+
+\section*{Reproducibility and Code Availability}
+The complete deterministic verification suite (Python code, \texttt{pytest} suite, figure scripts, and \texttt{results.json}) is publicly available under the MIT License at:
+\par\noindent\url{https://github.com/lluiseriksson/matrix-logdet-means-resolvent-perron}.
+
+\begin{thebibliography}{10}
+
+\bibitem{BaiGolub1997}
+Z.~Bai and G.~H.~Golub, ``Bounds for the trace of the inverse and the determinant of symmetric positive definite matrices,'' \emph{Annals of Numerical Mathematics}, vol.~4, pp.~29--38, 1997.
+
+\bibitem{Bhatia2007}
+R.~Bhatia, \emph{Positive Definite Matrices}, Princeton Series in Applied Mathematics, Princeton University Press, Princeton, NJ, 2007.
+
+\bibitem{Gil2003}
+M.~I.~Gil', \emph{Operator Functions and Localization of Spectra}, Lecture Notes in Mathematics, vol.~1830, Springer, Berlin, 2003.
+
+\bibitem{Henrici1962}
+P.~Henrici, ``Bounds for iterates, inverses, spectral variation and fields of values of non-normal matrices,'' \emph{Numerische Mathematik}, vol.~4, pp.~24--40, 1962.
+
+\bibitem{HornJohnson2013}
+R.~A.~Horn and C.~R.~Johnson, \emph{Matrix Analysis}, 2nd ed., Cambridge University Press, Cambridge, 2013.
+
+\end{thebibliography}
+
+\end{document}
